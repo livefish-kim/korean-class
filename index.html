@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdf7ef">
+<title>🇰🇷 한국어 공부 노트 · Korece Ders Notu</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: #2f2925;
+    background: linear-gradient(180deg, #fdf7ef 0%, #faeee0 100%);
+    background-attachment: fixed;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(253, 247, 239, 0.95);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #efe0cf;
+    box-shadow: 0 2px 12px rgba(120, 80, 40, 0.05);
+  }
+  .top-inner { max-width: 600px; margin: 0 auto; padding: 10px 14px 12px; }
+  .brand {
+    margin: 0 0 10px;
+    font-size: 1.14rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-align: center;
+    color: #3a2e26;
+    line-height: 1.35;
+  }
+  .brand-sep { color: #d08b5c; margin: 0 2px; }
+  .brand-tr { font-weight: 700; color: #8a6448; font-size: 0.92em; }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    background: #f1e3d2;
+    border-radius: 16px;
+    padding: 5px;
+  }
+  .tab {
+    border: 0;
+    background: transparent;
+    border-radius: 12px;
+    padding: 7px 4px;
+    font: inherit;
+    color: #7a6453;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    line-height: 1.25;
+    min-height: 52px;
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    touch-action: manipulation;
+  }
+  .tab-k { font-size: 0.86rem; font-weight: 800; white-space: nowrap; letter-spacing: -0.02em; }
+  .tab-t { font-size: 0.68rem; font-weight: 600; opacity: 0.85; white-space: nowrap; }
+  .tab.active { background: #fff; color: #b4542f; box-shadow: 0 2px 8px rgba(140, 80, 40, 0.14); }
+  .tab:focus-visible { outline: 3px solid rgba(217, 140, 85, 0.45); outline-offset: 1px; }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 16px 14px 40px; }
+  .panel { display: flex; flex-direction: column; gap: 16px; }
+  .panel.hide { display: none; }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fff8f0 0%, #ffeede 100%);
+    border: 1px solid #f3ddc6;
+    border-radius: 22px;
+    padding: 18px 18px 16px;
+    box-shadow: 0 6px 20px rgba(150, 90, 40, 0.08);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -34px;
+    top: -34px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffd9b8 0%, rgba(255, 217, 184, 0) 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #a9522c;
+    background: #fff;
+    border: 1px solid #f0d3b7;
+    border-radius: 999px;
+    padding: 3px 11px;
+    margin-bottom: 8px;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: 1.52rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #3a2a20;
+    line-height: 1.3;
+    position: relative;
+  }
+  .hero-sub { margin: 4px 0 0; font-size: 0.98rem; font-weight: 700; color: #7a5a44; position: relative; }
+  .hero-tr { margin: 2px 0 0; font-size: 0.9rem; font-weight: 600; color: #9a7b63; position: relative; }
+  .hero-meta {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    font-size: 0.82rem;
+    color: #8a6a50;
+    font-weight: 600;
+    position: relative;
+  }
+  .meta-tr { color: #a58b75; font-weight: 500; }
+
+  .card {
+    background: #fffdf9;
+    border: 1px solid #f0e2d2;
+    border-radius: 22px;
+    padding: 18px 16px;
+    box-shadow: 0 4px 16px rgba(140, 90, 50, 0.07);
+  }
+  .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .num {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #ffe9d4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    line-height: 1;
+  }
+  .card-title { margin: 0; font-size: 1.18rem; font-weight: 800; color: #3a2b21; line-height: 1.3; letter-spacing: -0.01em; }
+  .card-title-tr { margin: 2px 0 0; font-size: 0.84rem; font-weight: 600; color: #9a7b63; line-height: 1.3; }
+
+  .desc { margin: 6px 0 0; font-size: 1rem; color: #3b312b; }
+  .tr-desc { color: #7d6a5c; font-size: 0.9rem; margin-top: 2px; }
+  .pair-tip { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 12px 0 2px; }
+  .pair-chip {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #8f5f3d;
+    background: #fbe8d5;
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .pair-text { font-weight: 800; font-size: 1.06rem; color: #b4542f; }
+
+  .rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .rule { border-radius: 16px; padding: 12px 12px 10px; border: 1.5px solid; }
+  .rule-o { background: #fdf1e7; border-color: #f3cfb0; }
+  .rule-x { background: #eef5ee; border-color: #c9dfcd; }
+  .rule-top { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+  .rule-label {
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid #e7d3c0;
+    color: #7a5a44;
+    white-space: nowrap;
+  }
+  .rule-o .rule-label { color: #b4542f; }
+  .rule-x .rule-label { color: #3f7550; }
+  .rule-arrow { color: #b9a493; font-weight: 700; }
+  .rule-form { font-size: 1.2rem; font-weight: 800; color: #3a2b21; }
+  .rule-tr { margin: 6px 0 0; font-size: 0.77rem; color: #8b7565; line-height: 1.35; font-weight: 500; }
+  .note {
+    margin: 10px 0 0;
+    padding-left: 10px;
+    border-left: 3px solid #f0d6bd;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    font-size: 0.84rem;
+    color: #7d6a5c;
+  }
+  .note-k { font-weight: 600; color: #5f5047; }
+
+  .examples { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .ex { background: #fff; border: 1px solid #f3e6d8; border-radius: 16px; padding: 10px 12px; }
+  .ex-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .ex-ko { flex: 1 1 auto; min-width: 0; font-size: 1.22rem; font-weight: 700; color: #2f2620; line-height: 1.45; letter-spacing: -0.01em; }
+  .ex-tr { font-size: 0.92rem; color: #8a6f5a; margin-top: 2px; font-weight: 500; line-height: 1.45; }
+
+  .speak {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #f0d5bc;
+    background: #fff5ea;
+    font-size: 1.12rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: transform 0.12s, background 0.15s;
+    touch-action: manipulation;
+  }
+  .speak:active { transform: scale(0.92); background: #ffe3c8; }
+  .speak.speaking { background: #ffd8b5; }
+  .speak:focus-visible { outline: 3px solid rgba(217, 140, 85, 0.45); outline-offset: 2px; }
+
+  .neg { margin-top: 14px; background: #fbf4ec; border: 1px dashed #e6cdb3; border-radius: 16px; padding: 12px; }
+  .sub-title { margin: 0; font-size: 1.06rem; font-weight: 800; color: #8a4a2c; }
+  .sub-title-tr { margin: 1px 0 0; font-size: 0.82rem; font-weight: 600; color: #9a7b63; }
+  .neg .desc { font-size: 0.95rem; }
+  .neg .tr-desc { font-size: 0.85rem; }
+  .neg .examples { margin-top: 10px; }
+
+  .chat { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .bubble { border-radius: 18px; padding: 10px 13px 11px; max-width: 94%; border: 1px solid; }
+  .bubble.customer { background: #fff; border-color: #f0dfce; align-self: flex-start; border-bottom-left-radius: 6px; }
+  .bubble.owner { background: #eef6ef; border-color: #cfe3d2; align-self: flex-end; border-bottom-right-radius: 6px; }
+  .speaker { font-size: 0.78rem; font-weight: 800; color: #8a6a50; margin-bottom: 2px; }
+  .bubble .ex-ko { font-size: 1.13rem; }
+  .bubble .ex-tr { font-size: 0.88rem; }
+
+  .flash-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .flash {
+    background: linear-gradient(180deg, #fffaf3, #fff4e6);
+    border: 1.5px solid #f0d6b8;
+    border-radius: 18px;
+    padding: 13px 14px;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.12s;
+    touch-action: manipulation;
+    outline: none;
+  }
+  .flash:active { transform: scale(0.99); }
+  .flash:focus-visible { box-shadow: 0 0 0 3px rgba(217, 140, 85, 0.35); }
+  .flash.open { border-color: #d99a66; box-shadow: 0 4px 14px rgba(170, 100, 50, 0.12); }
+  .flash-top { display: flex; align-items: center; gap: 10px; }
+  .flash-num {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #d98c55;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .flash-ko-wrap { flex: 1 1 auto; min-width: 0; }
+  .flash-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .flash-line + .flash-line { margin-top: 3px; }
+  .flash-ko { flex: 1 1 auto; min-width: 0; font-size: 1.16rem; font-weight: 800; color: #3a2a20; line-height: 1.4; letter-spacing: -0.01em; }
+  .flash-hint { margin: 9px 0 0 38px; font-size: 0.8rem; color: #a58569; font-weight: 600; }
+  .flash-answer {
+    display: none;
+    margin: 10px 0 0 38px;
+    padding: 9px 12px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #f1dcc4;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #b4542f;
+    line-height: 1.45;
+  }
+  .tr-tag {
+    display: inline-block;
+    font-size: 0.66rem;
+    font-weight: 800;
+    color: #fff;
+    background: #d98c55;
+    border-radius: 6px;
+    padding: 1px 6px;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .flash.open .flash-hint { display: none; }
+  .flash.open .flash-answer { display: block; animation: pop 0.18s ease-out; }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .hw { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .hw-item { display: flex; gap: 10px; background: #fff; border: 1px solid #f3e6d8; border-radius: 16px; padding: 11px 12px; }
+  .hw-num {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #ffe4cb;
+    color: #a9522c;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .hw-body { flex: 1 1 auto; min-width: 0; }
+  .hw-body .ex-ko { font-size: 1.04rem; line-height: 1.5; }
+  .hw-body .ex-tr { font-size: 0.88rem; margin-top: 3px; }
+  .deadline {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: #fff2e4;
+    border-radius: 14px;
+    padding: 10px 13px;
+    border: 1px solid #f2d7bd;
+  }
+  .deadline-k { font-weight: 800; color: #a9522c; font-size: 0.98rem; }
+  .deadline-t { font-size: 0.82rem; color: #8a6a50; font-weight: 600; }
+
+  .tip-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .tip-row { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #f3e6d8; border-radius: 14px; padding: 10px 12px; }
+  .tip-word { flex: 0 0 auto; font-size: 1.08rem; font-weight: 800; color: #b4542f; min-width: 44px; }
+  .tip-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .tip-k { font-size: 0.94rem; font-weight: 700; color: #3b312b; }
+  .tip-t { font-size: 0.82rem; color: #8a6f5a; font-weight: 500; }
+
+  .foot { margin-top: 22px; text-align: center; padding: 6px 0 4px; }
+  .foot-k { margin: 0; font-weight: 800; color: #7a5a44; font-size: 0.98rem; }
+  .foot-t { margin: 2px 0 0; color: #9a7f6b; font-size: 0.85rem; font-weight: 600; }
+
+  @media (max-width: 370px) {
+    body { font-size: 16px; }
+    .tab-k { font-size: 0.78rem; }
+    .ex-ko { font-size: 1.12rem; }
+    .flash-ko { font-size: 1.06rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <h1 class="brand">🇰🇷 한국어 공부 노트 <span class="brand-sep">·</span> <span class="brand-tr">Korece Ders Notu</span></h1>
+    <nav class="tabs" role="tablist" aria-label="주차 선택 · Hafta seçimi">
+      <button class="tab" id="tab-w1" type="button" role="tab" aria-selected="false" aria-controls="panel-w1">
+        <span class="tab-k">1주차 · 에/에서</span>
+        <span class="tab-t">1. Hafta · 에 / 에서</span>
+      </button>
+      <button class="tab active" id="tab-w2" type="button" role="tab" aria-selected="true" aria-controls="panel-w2">
+        <span class="tab-k">2주차 · 이에요/예요</span>
+        <span class="tab-t">2. Hafta · 이에요 / 예요</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ 2주차 (기본 선택) ============ -->
+  <section class="panel" id="panel-w2" role="tabpanel" aria-labelledby="tab-w2">
+
+    <div class="hero">
+      <span class="hero-badge">2주차 · 2. Hafta</span>
+      <h2 class="hero-title">이에요/예요 &amp; 있어요/없어요</h2>
+      <p class="hero-sub">명사문과 있어요/없어요</p>
+      <p class="hero-tr">İsim cümleleri ve 있어요/없어요</p>
+      <div class="hero-meta">
+        <span>📅 2026년 12월 20일 일요일</span>
+        <span class="meta-tr">· 20 Aralık 2026 Pazar</span>
+      </div>
+    </div>
+
+    <!-- 문법 1 -->
+    <article class="card">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">📘</span>
+        <div>
+          <h3 class="card-title">문법 1 · 명사문 이에요 / 예요</h3>
+          <p class="card-title-tr">Dilbilgisi 1 · İsim Cümleleri 이에요 / 예요</p>
+        </div>
+      </div>
+      <p class="desc">‘이에요/예요’는 ‘~입니다’라는 뜻이에요. 명사 뒤에 붙어요.</p>
+      <p class="desc tr-desc">‘이에요/예요’ ‘...dir’ anlamına gelir ve isimlerin sonuna eklenir.</p>
+      <div class="pair-tip">
+        <span class="pair-chip">튀르키예어 · Türkçe</span>
+        <span class="pair-text">-dir / değil</span>
+      </div>
+
+      <div class="rule-grid">
+        <div class="rule rule-o">
+          <div class="rule-top">
+            <span class="rule-label">받침 O</span>
+            <span class="rule-arrow">→</span>
+            <span class="rule-form">이에요</span>
+          </div>
+          <p class="rule-tr">Kelime ünsüzle bitiyorsa → 이에요</p>
+        </div>
+        <div class="rule rule-x">
+          <div class="rule-top">
+            <span class="rule-label">받침 X</span>
+            <span class="rule-arrow">→</span>
+            <span class="rule-form">예요</span>
+          </div>
+          <p class="rule-tr">Kelime sesli harfle bitiyorsa → 예요</p>
+        </div>
+      </div>
+      <p class="note">
+        <span class="note-k">받침은 단어 끝에 오는 자음이에요.</span>
+        <span class="note-t">받침, kelimenin sonundaki ünsüz sestir.</span>
+      </p>
+
+      <div class="examples">
+        <div class="ex">
+          <div class="ex-row">
+            <div class="ex-ko">학생이에요</div>
+            <button class="speak" type="button" data-say="학생이에요" aria-label="발음 듣기 · Dinle">🔊</button>
+          </div>
+          <div class="ex-tr">Öğrenciyim</div>
+        </div>
+        <div class="ex">
+          <div class="ex-row">
+            <div class="ex-ko">선생님이에요</div>
+            <button class="speak" type="button" data-say="선생님이에요" aria-label="발음 듣기 · Dinle">🔊</button>
+          </div>
+          <div class="ex-tr">Öğretmenim</div>
+        </div>
+        <div class="ex">
+          <div class="ex-row">
+            <div class="ex-ko">친구예요</div>
+            <button class="speak" type="button" data-say="친구예요" aria-label="발음 듣기 · Dinle">🔊</button>
+          </div>
+          <div class="ex-tr">Arkadaşım</div>
+        </div>
+        <div class="ex">
+          <div class="ex-row">
+            <div class="ex-ko">튀르키예예요</div>
+            <button class="speak" type="button" data-say="튀르키예예요" aria-label="발음 듣기 · Dinle">🔊</button>
+          </div>
+          <div class="ex-tr">Türkiye</div>
+        </div>
+      </div>
+
+      <div class="neg">
+        <h4 class="sub-title">부정 · 이/가 아니에요</h4>
+        <p class="sub-title-tr">Olumsuz · 이/가 아니에요</p>
+        <p class="desc">‘~이/가 아니다’라는 뜻이에요. 받침이 있으면 ‘이 아니에요’, 받침이 없으면 ‘가 아니에요’라고 해요.</p>
+        <p class="desc tr-desc">‘...değil’ anlamına gelir. Kelime ünsüzle bitiyorsa ‘이 아니에요’, sesli harfle bitiyorsa ‘가 아니에요’ kullanılır.</p>
+        <div class="examples">
+          <div class="ex">
+            <div class="ex-row">
+              <div class="ex-ko">한국 사람이 아니에요.</div>
+              <button class="speak" type="button" data-say="한국 사람이 아니에요" aria-label="발음 듣기 · Dinle">🔊</button>
+            </div>
+            <div class="ex-tr">Koreli değilim.</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 문법 2 -->
+    <article class="card">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">📗</span>
+        <div>
+          <h3 class="card-title">문법 2 · 존재·소유 있어요 / 없어요</h3>
+          <p class="card-title-tr">Dilbilgisi 2 · Varlık ve İyelik 있어요 / 없어요</p>
+        </div>
+      </div>
+      <p class="desc">‘있어요’는 ‘var’, ‘없어요’는 ‘yok’이에요. 무엇이나 누군가가 있거나 없다는 것을 말할 때 써요.</p>
+      <p class="desc tr-desc">‘있어요’ ‘var’, ‘없어요’ ‘yok’ demektir. Bir şeyin veya birinin var ya da yok olduğunu söylerken kullanılır.</p>
+      <div class="pair-tip">
+        <span class="pair-chip">튀르키예어 · Türkçe</span>
+        <span class="pair-text">var / yok</span>
+      </div>
+
+      <div class="examples">
+        <div class="ex">
+          <div class="ex-row">
+            <div class="ex-ko">시간이 있어요.</div>
+            <button class="speak" type="button" data-say="시간이 있어요" aria-label="발음 듣기 · Dinle">🔊</button>
+          </div>
+          <div class="ex-tr">Vaktim var.</div>
+        </div>
+        <div class="ex">
+          <div class="ex-row">
+            <div class="ex-ko">우유가 없어요.</div>
+            <button class="speak" type="button" data-say="우유가 없어요" aria-label="발음 듣기 · Dinle">🔊</button>
+          </div>
+          <div class="ex-tr">Süt yok.</div>
+        </div>
+        <div class="ex">
+          <div class="ex-row">
+            <div class="ex-ko">한국어 책이 있어요.</div>
+            <button class="speak" type="button" data-say="한국어 책이 있어요" aria-label="발음 듣기 · Dinle">🔊</button>
+          </div>
+          <div class="ex-tr">Korece kitabım var.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 생활 롤플레이 -->
+    <article class="card">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">☕</span>
+        <div>
+          <h3 class="card-title">생활 롤플레이 · 동네 마트·카페</h3>
+          <p class="card-title-tr">Günlük Konuşma · Mahalle Marketi ve Kafe</p>
+        </div>
+      </div>
+      <p class="desc">가게에서 차를 사는 상황을 연습해요.</p>
+      <p class="desc tr-desc">Dükkânda çay alırken kullanacağımız konuşmayı pratik yapalım.</p>
+
+      <div class="chat">
+        <div class="bubble customer">
+          <div class="speaker">👤 손님 · Müşteri</div>
+          <div class="ex-row">
+            <div class="ex-ko">안녕하세요. 여기 따뜻한 차 있어요?</div>
+            <button class="speak" type="button" data-say="안녕하세요 여기 따뜻한 차 있어요" aria-label="발음 듣기 · Dinle">🔊</button>
+          </div>
+          <div class="ex-tr">Merhaba. Burada sıcak çay var mı?</div>
+        </div>
+        <div class="bubble owner">
+          <div class="speaker">🏪 주인 · Dükkân sahibi</div>
+          <div class="ex-row">
+            <div class="ex-ko">네, 있어요. 녹차하고 홍차가 있어요.</div>
+            <button class="speak" type="button" data-say="네 있어요 녹차하고 홍차가 있어요" aria-label="발음 듣기 · Dinle">🔊</button>
+          </div>
+          <div class="ex-tr">Evet, var. Yeşil çay ve siyah çay var.</div>
+        </div>
+        <div class="bubble customer">
+          <div class="speaker">👤 손님 · Müşteri</div>
+          <div class="ex-row">
+            <div class="ex-ko">녹차 하나 주세요. 이거는 얼마예요?</div>
+            <button class="speak" type="button" data-say="녹차 하나 주세요 이거는 얼마예요" aria-label="발음 듣기 · Dinle">🔊</button>
+          </div>
+          <div class="ex-tr">Bir yeşil çay lütfen. Bu ne kadar?</div>
+        </div>
+        <div class="bubble owner">
+          <div class="speaker">🏪 주인 · Dükkân sahibi</div>
+          <div class="ex-row">
+            <div class="ex-ko">사천 원이에요.</div>
+            <button class="speak" type="button" data-say="사천 원이에요" aria-label="발음 듣기 · Dinle">🔊</button>
+          </div>
+          <div class="ex-tr">4.000 won.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 포켓 복습 카드 -->
+    <article class="card">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">🃏</span>
+        <div>
+          <h3 class="card-title">포켓 복습 카드 · 3문장</h3>
+          <p class="card-title-tr">Cep Tekrar Kartları · 3 Cümle</p>
+        </div>
+      </div>
+      <p class="desc">카드를 탭하면 튀르키예어 뜻이 보여요. 다시 탭하면 숨겨져요.</p>
+      <p class="desc tr-desc">Karta dokununca Türkçe anlamı görünür. Tekrar dokununca gizlenir.</p>
+
+      <div class="flash-list">
+        <div class="flash" role="button" tabindex="0" aria-expanded="false">
+          <div class="flash-top">
+            <span class="flash-num" aria-hidden="true">1</span>
+            <div class="flash-ko-wrap">
+              <div class="flash-line">
+                <div class="flash-ko">저는 튀르키예 사람이에요.</div>
+                <button class="speak" type="button" data-say="저는 튀르키예 사람이에요" aria-label="발음 듣기 · Dinle">🔊</button>
+              </div>
+            </div>
+          </div>
+          <div class="flash-hint">👆 탭해서 뜻 보기 · Anlamı görmek için dokun</div>
+          <div class="flash-answer"><span class="tr-tag">TR</span>Ben Türkiyeliyim.</div>
+        </div>
+
+        <div class="flash" role="button" tabindex="0" aria-expanded="false">
+          <div class="flash-top">
+            <span class="flash-num" aria-hidden="true">2</span>
+            <div class="flash-ko-wrap">
+              <div class="flash-line">
+                <div class="flash-ko">시간이 있어요.</div>
+                <button class="speak" type="button" data-say="시간이 있어요" aria-label="발음 듣기 · Dinle">🔊</button>
+              </div>
+              <div class="flash-line">
+                <div class="flash-ko">시간이 없어요.</div>
+                <button class="speak" type="button" data-say="시간이 없어요" aria-label="발음 듣기 · Dinle">🔊</button>
+              </div>
+            </div>
+          </div>
+          <div class="flash-hint">👆 탭해서 뜻 보기 · Anlamı görmek için dokun</div>
+          <div class="flash-answer"><span class="tr-tag">TR</span>Vaktim var. / Vaktim yok.</div>
+        </div>
+
+        <div class="flash" role="button" tabindex="0" aria-expanded="false">
+          <div class="flash-top">
+            <span class="flash-num" aria-hidden="true">3</span>
+            <div class="flash-ko-wrap">
+              <div class="flash-line">
+                <div class="flash-ko">여기에 따뜻한 차 있어요?</div>
+                <button class="speak" type="button" data-say="여기에 따뜻한 차 있어요" aria-label="발음 듣기 · Dinle">🔊</button>
+              </div>
+            </div>
+          </div>
+          <div class="flash-hint">👆 탭해서 뜻 보기 · Anlamı görmek için dokun</div>
+          <div class="flash-answer"><span class="tr-tag">TR</span>Burada sıcak çay var mı?</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 이번 주 숙제 -->
+    <article class="card">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">📝</span>
+        <div>
+          <h3 class="card-title">이번 주 숙제</h3>
+          <p class="card-title-tr">Bu Haftanın Ödevi</p>
+        </div>
+      </div>
+      <ol class="hw">
+        <li class="hw-item">
+          <span class="hw-num">1</span>
+          <div class="hw-body">
+            <div class="ex-row">
+              <div class="ex-ko">‘이에요/예요’와 ‘있어요/없어요’를 사용해서 한국어 3문장 쓰기</div>
+              <button class="speak" type="button" data-say="이에요 예요와 있어요 없어요를 사용해서 한국어 세 문장 쓰기" aria-label="발음 듣기 · Dinle">🔊</button>
+            </div>
+            <div class="ex-tr">‘이에요/예요’ ve ‘있어요/없어요’ kullanarak Korece 3 cümle yazın.</div>
+          </div>
+        </li>
+        <li class="hw-item">
+          <span class="hw-num">2</span>
+          <div class="hw-body">
+            <div class="ex-row">
+              <div class="ex-ko">쓴 3문장을 소리 내어 1분 이내 음성 녹음해서 수요일 저녁까지 카톡으로 보내기</div>
+              <button class="speak" type="button" data-say="쓴 세 문장을 소리 내어 일 분 이내 음성 녹음해서 수요일 저녁까지 카톡으로 보내기" aria-label="발음 듣기 · Dinle">🔊</button>
+            </div>
+            <div class="ex-tr">Yazdığınız 3 cümleyi sesli okuyup 1 dakikalık ses kaydı olarak Çarşamba akşamına kadar KakaoTalk’tan gönderin.</div>
+          </div>
+        </li>
+      </ol>
+      <div class="deadline">
+        <span class="deadline-k">⏰ 마감 · 수요일 저녁</span>
+        <span class="deadline-t">Son tarih · Çarşamba akşamı</span>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ============ 1주차 (복습) ============ -->
+  <section class="panel hide" id="panel-w1" role="tabpanel" aria-labelledby="tab-w1">
+
+    <div class="hero">
+      <span class="hero-badge">1주차 복습 · 1. Hafta Tekrarı</span>
+      <h2 class="hero-title">‘에’ vs ‘에서’</h2>
+      <p class="hero-sub">1주차 복습 노트</p>
+      <p class="hero-tr">1. Hafta Tekrar Notu</p>
+      <div class="hero-meta">
+        <span>📅 2026년 12월 13일 일요일</span>
+        <span class="meta-tr">· 13 Aralık 2026 Pazar</span>
+      </div>
+    </div>
+
+    <!-- 에 -->
+    <article class="card">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">📍</span>
+        <div>
+          <h3 class="card-title">에 · 위치·방향</h3>
+          <p class="card-title-tr">에 · Konum ve Yön</p>
+        </div>
+      </div>
+      <p class="desc">장소를 나타내요. 어디에 가는지, 어디에 있는지 말할 때 써요.</p>
+      <p class="desc tr-desc">Yer bildirir. Bir yere giderken ya da bir yerde bulunurken kullanılır.</p>
+      <div class="pair-tip">
+        <span class="pair-chip">튀르키예어 · Türkçe</span>
+        <span class="pair-text">-da / -a</span>
+      </div>
+      <div class="examples">
+        <div class="ex">
+          <div class="ex-row">
+            <div class="ex-ko">카페에 가요.</div>
+            <button class="speak" type="button" data-say="카페에 가요" aria-label="발음 듣기 · Dinle">🔊</button>
+          </div>
+          <div class="ex-tr">Kafeye gidiyorum.</div>
+        </div>
+        <div class="ex">
+          <div class="ex-row">
+            <div class="ex-ko">집에 있어요.</div>
+            <button class="speak" type="button" data-say="집에 있어요" aria-label="발음 듣기 · Dinle">🔊</button>
+          </div>
+          <div class="ex-tr">Evdeyim.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 에서 -->
+    <article class="card">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">🚶</span>
+        <div>
+          <h3 class="card-title">에서 · 동작 장소·출발</h3>
+          <p class="card-title-tr">에서 · Eylem Yeri ve Çıkış</p>
+        </div>
+      </div>
+      <p class="desc">행동을 하는 장소를 나타내요. 또 출발하는 곳을 말할 때도 써요.</p>
+      <p class="desc tr-desc">Bir eylemin yapıldığı yeri bildirir. Ayrıca bir yerden ayrılırken çıkış noktasını da belirtir.</p>
+      <div class="pair-tip">
+        <span class="pair-chip">튀르키예어 · Türkçe</span>
+        <span class="pair-text">-da / -dan</span>
+      </div>
+      <div class="examples">
+        <div class="ex">
+          <div class="ex-row">
+            <div class="ex-ko">집에서 공부해요.</div>
+            <button class="speak" type="button" data-say="집에서 공부해요" aria-label="발음 듣기 · Dinle">🔊</button>
+          </div>
+          <div class="ex-tr">Evde ders çalışıyorum.</div>
+        </div>
+        <div class="ex">
+          <div class="ex-row">
+            <div class="ex-ko">카페에서 커피를 마셔요.</div>
+            <button class="speak" type="button" data-say="카페에서 커피를 마셔요" aria-label="발음 듣기 · Dinle">🔊</button>
+          </div>
+          <div class="ex-tr">Kafede kahve içiyorum.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 복습 팁 -->
+    <article class="card">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">💡</span>
+        <div>
+          <h3 class="card-title">한눈에 비교</h3>
+          <p class="card-title-tr">Bir Bakışta Karşılaştırma</p>
+        </div>
+      </div>
+      <div class="tip-list">
+        <div class="tip-row">
+          <span class="tip-word">에</span>
+          <div class="tip-body">
+            <span class="tip-k">가는 곳 · 있는 곳</span>
+            <span class="tip-t">Gidilen yer · Bulunulan yer</span>
+          </div>
+        </div>
+        <div class="tip-row">
+          <span class="tip-word">에서</span>
+          <div class="tip-body">
+            <span class="tip-k">하는 곳 · 나오는 곳</span>
+            <span class="tip-t">Eylemin yapıldığı yer · Çıkılan yer</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <footer class="foot">
+    <p class="foot-k">오늘도 한국어 공부, 화이팅! 🇰🇷</p>
+    <p class="foot-t">Bugün de Korece çalışmaya devam, kolay gelsin! 🇹🇷</p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.tab');
+  var panels = document.querySelectorAll('.panel');
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('aria-controls');
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.forEach(function (p) {
+        if (p.id === target) {
+          p.classList.remove('hide');
+        } else {
+          p.classList.add('hide');
+        }
+      });
+      window.scrollTo(0, 0);
+    });
+  });
+
+  var synth = (typeof window !== 'undefined' && 'speechSynthesis' in window) ? window.speechSynthesis : null;
+  var koVoice = null;
+
+  function loadVoices() {
+    if (!synth) return;
+    try {
+      var voices = synth.getVoices() || [];
+      for (var i = 0; i < voices.length; i++) {
+        var v = voices[i];
+        if ((v.lang || '').toLowerCase().indexOf('ko') === 0) {
+          koVoice = v;
+          break;
+        }
+      }
+    } catch (err) {
+      koVoice = null;
+    }
+  }
+
+  if (synth) {
+    loadVoices();
+    if (typeof synth.onvoiceschanged !== 'undefined') {
+      synth.onvoiceschanged = loadVoices;
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.speak') : null;
+    if (!btn || !synth) return;
+    try {
+      synth.cancel();
+      var text = btn.getAttribute('data-say') || '';
+      if (!text) return;
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR';
+      u.rate = 0.86;
+      if (koVoice) u.voice = koVoice;
+      btn.classList.add('speaking');
+      u.onend = function () { btn.classList.remove('speaking'); };
+      u.onerror = function () { btn.classList.remove('speaking'); };
+      synth.speak(u);
+      setTimeout(function () { btn.classList.remove('speaking'); }, 4000);
+    } catch (err) {}
+  });
+
+  document.querySelectorAll('.flash').forEach(function (card) {
+    function toggle() {
+      var open = card.classList.toggle('open');
+      card.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    card.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.speak')) return;
+      toggle();
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.speak')) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
